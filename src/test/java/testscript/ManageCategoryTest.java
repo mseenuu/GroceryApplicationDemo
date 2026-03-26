@@ -29,8 +29,7 @@ public class ManageCategoryTest extends Base {
 		categoryPage = new ManageCategoryPage(driver);
 
 		categoryPage.clickManageCategoryMoreInfo().clickNew().enterCategory(categoryName).selectDiscountGroup()
-				.uploadImage() // uses FileUploadUtilities
-				.clickSave();
+				.uploadImage().clickSave();
 
 		Assert.assertTrue(categoryPage.isAlertDisplayed(), " Category creation failed");
 	}

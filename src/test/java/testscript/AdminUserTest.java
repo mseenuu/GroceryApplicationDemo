@@ -38,7 +38,6 @@ public class AdminUserTest extends Base {
 		login.login(user, pass);
 
 		adminpage = new AdminUserPage(driver);
-
 		adminpage.clickAdminMoreInfo();
 		adminpage.clickNewButton();
 		adminpage.enterUsername(userName);

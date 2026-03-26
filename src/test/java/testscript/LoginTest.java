@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import org.testng.annotations.Test;
 
-
 import com.aventstack.extentreports.util.Assert;
 
 import pages.LoginPage;
@@ -12,76 +11,72 @@ import utilities.ExcelUtility;
 
 public class LoginTest extends Base {
 
-    @Test(priority = 1, description = "Valid Login")
-    public void verifyValidLogin() {
-    	
-    	try {
+	@Test(priority = 1, description = "Valid Login")
+	public void verifyValidLogin() {
 
-        String user = ExcelUtility.getStringData(1, 0, "loginpage");
-        String pass = ExcelUtility.getStringData(1, 1, "loginpage");
-        
-//        System.out.println("Username: " + user);
-//        System.out.println("Password: " + pass);
+		try {
 
-        LoginPage login = new LoginPage(driver);
-        login.login(user, pass);
+			String user = ExcelUtility.getStringData(1, 0, "loginpage");
+			String pass = ExcelUtility.getStringData(1, 1, "loginpage");
 
-       // Assert.assertTrue(login.isLoginSuccessful(), "Valid login failed");
-        
-        Assert.notNull(login.isLoginSuccessful(), "Login check failed");
-    	}catch(IOException e) {
-    		System.out.println(e);
-    	}
-    }
+			LoginPage login = new LoginPage(driver);
+			login.login(user, pass);
 
-    @Test(priority = 2, description = "Invalid Username")
-    public void verifyInvalidUsername() {
+			Assert.notNull(login.isLoginSuccessful(), "Login check failed");
+		} catch (IOException e) {
+			System.out.println(e);
+		}
+	}
 
-        try {
-            String user = ExcelUtility.getStringData(2, 0, "loginpage");
-            String pass = ExcelUtility.getStringData(2, 1, "loginpage");
+	@Test(priority = 2, description = "Invalid Username")
+	public void verifyInvalidUsername() {
 
-            LoginPage login = new LoginPage(driver);
-            login.login(user, pass);
+		try {
+			String user = ExcelUtility.getStringData(2, 0, "loginpage");
+			String pass = ExcelUtility.getStringData(2, 1, "loginpage");
 
-            Assert.notNull(login.isLoginFailed(), "Invalid username test failed");
+			LoginPage login = new LoginPage(driver);
+			login.login(user, pass);
 
-        } catch (IOException e) {
-            System.out.println(e);
-        }
-    }
+			Assert.notNull(login.isLoginFailed(), "Invalid username test failed");
 
-    @Test(priority = 3, description = "Invalid Password")
-    public void verifyInvalidPassword() {
+		} catch (IOException e) {
+			System.out.println(e);
+		}
+	}
 
-        try {
-            String user = ExcelUtility.getStringData(3, 0, "loginpage");
-            String pass = ExcelUtility.getStringData(3, 1, "loginpage");
+	@Test(priority = 3, description = "Invalid Password")
+	public void verifyInvalidPassword() {
 
-            LoginPage login = new LoginPage(driver);
-            login.login(user, pass);
+		try {
+			String user = ExcelUtility.getStringData(3, 0, "loginpage");
+			String pass = ExcelUtility.getStringData(3, 1, "loginpage");
 
-            Assert.notNull(login.isLoginFailed(), "Invalid password test failed");
+			LoginPage login = new LoginPage(driver);
+			login.login(user, pass);
 
-        } catch (IOException e) {
-            System.out.println(e);
-        }
-    }
-    @Test(priority = 4, description = "Invalid Username & Password")
-    public void verifyInvalidLogin() {
+			Assert.notNull(login.isLoginFailed(), "Invalid password test failed");
 
-        try {
-            String user = ExcelUtility.getStringData(4, 0, "loginpage");
-            String pass = ExcelUtility.getStringData(4, 1, "loginpage");
+		} catch (IOException e) {
+			System.out.println(e);
+		}
+	}
 
-            LoginPage login = new LoginPage(driver);
-            login.login(user, pass);
+	@Test(priority = 4, description = "Invalid Username & Password")
+	public void verifyInvalidLogin() {
 
-            Assert.notNull(login.isLoginFailed(), "Invalid login test failed");
+		try {
+			String user = ExcelUtility.getStringData(4, 0, "loginpage");
+			String pass = ExcelUtility.getStringData(4, 1, "loginpage");
 
-        } catch (IOException e) {
-            System.out.println(e);
-        }
-    }
+			LoginPage login = new LoginPage(driver);
+			login.login(user, pass);
+
+			Assert.notNull(login.isLoginFailed(), "Invalid login test failed");
+
+		} catch (IOException e) {
+			System.out.println(e);
+		}
+	}
 
 }

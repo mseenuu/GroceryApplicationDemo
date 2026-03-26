@@ -17,12 +17,11 @@ public class ManageNewsTest extends Base {
 
 			String user = ExcelUtility.getStringData(1, 0, "loginpage").trim();
 			String pass = ExcelUtility.getStringData(1, 1, "loginpage").trim();
-			String newsText = ExcelUtility.getStringData(1, 2, "loginpage").trim();			
+			String newsText = ExcelUtility.getStringData(1, 2, "loginpage").trim();
 
 			LoginPage login = new LoginPage(driver);
 			login.login(user, pass);
 
-			// Wait for login
 			Thread.sleep(2000);
 
 			ManageNewsPage manageNewsPage = new ManageNewsPage(driver);

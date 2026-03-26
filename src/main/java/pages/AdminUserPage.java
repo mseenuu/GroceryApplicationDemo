@@ -57,6 +57,7 @@ public class AdminUserPage {
 	public void clickNewButton() {
 		wait.until(ExpectedConditions.elementToBeClickable(newButton)).click();
 	}
+	
 
 	public void enterUsername(String username) {
 		wait.until(ExpectedConditions.visibilityOf(usernameField)).clear();

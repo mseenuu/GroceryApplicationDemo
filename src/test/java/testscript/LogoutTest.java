@@ -12,7 +12,7 @@ public class LogoutTest extends Base {
 	public void verifyLogout() {
 
 		try {
-			// Login first
+
 			String user = ExcelUtility.getStringData(1, 0, "loginpage").trim();
 			String pass = ExcelUtility.getStringData(1, 1, "loginpage").trim();
 
@@ -24,11 +24,6 @@ public class LogoutTest extends Base {
 			LogoutPage logout = new LogoutPage(driver);
 
 			logout.logoutFromApplication();
-
-			// Validate logout
-//	            if (!logout.isLogoutSuccessful()) {
-//	                throw new AssertionError("Logout failed");
-//	            }
 
 		} catch (Exception e) {
 			throw new RuntimeException("Test failed", e);

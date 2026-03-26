@@ -15,79 +15,79 @@ import utilities.FileUploadUtilities;
 
 public class ManageCategoryPage {
 
-    public WebDriver driver;
+	public WebDriver driver;
 
-    @FindBy(xpath = "//p[normalize-space()='Manage Category']/ancestor::div[contains(@class,'small-box')]//a")
-    WebElement manageCategoryMoreInfo;
+	@FindBy(xpath = "//p[normalize-space()='Manage Category']/ancestor::div[contains(@class,'small-box')]//a")
+	WebElement manageCategoryMoreInfo;
 
-    @FindBy(xpath = "//a[contains(@class,'btn-danger')]")
-    WebElement newButton;
+	@FindBy(xpath = "//a[contains(@class,'btn-danger')]")
+	WebElement newButton;
 
-    @FindBy(xpath = "//input[@name='category']")
-    WebElement categoryField;
+	@FindBy(xpath = "//input[@name='category']")
+	WebElement categoryField;
 
-    @FindBy(xpath = "//li[@id='134-selectable']")
-	//WebElement discountGroup;
-    WebElement discountOption;
+	@FindBy(xpath = "//li[@id='134-selectable']")
 
-    @FindBy(xpath = "//input[@name='main_img']")
-    WebElement fileUpload;
+	WebElement discountOption;
 
-    @FindBy(xpath = "//button[@name='create']")
-    WebElement saveButton;
+	@FindBy(xpath = "//input[@name='main_img']")
+	WebElement fileUpload;
 
-    @FindBy(xpath = "//div[contains(@class,'alert-success')]")
-    WebElement successAlert;
+	@FindBy(xpath = "//button[@name='create']")
+	WebElement saveButton;
 
-    public ManageCategoryPage(WebDriver driver) {
-        this.driver = driver;
-        PageFactory.initElements(driver, this);
-    }
+	@FindBy(xpath = "//div[contains(@class,'alert-success')]")
+	WebElement successAlert;
 
-    public ManageCategoryPage clickManageCategoryMoreInfo() {
-        manageCategoryMoreInfo.click();
-        return this;
-    }
+	public ManageCategoryPage(WebDriver driver) {
+		this.driver = driver;
+		PageFactory.initElements(driver, this);
+	}
 
-    public ManageCategoryPage clickNew() {
-        newButton.click();
-        return this;
-    }
+	public ManageCategoryPage clickManageCategoryMoreInfo() {
+		manageCategoryMoreInfo.click();
+		return this;
+	}
 
-    public ManageCategoryPage enterCategory(String category) {
-        categoryField.sendKeys(category);
-        return this;
-    }
+	public ManageCategoryPage clickNew() {
+		newButton.click();
+		return this;
+	}
 
-    public ManageCategoryPage selectDiscountGroup() {
-        discountOption.click();
-        return this;
-    }
+	public ManageCategoryPage enterCategory(String category) {
+		categoryField.sendKeys(category);
+		return this;
+	}
 
-    public ManageCategoryPage uploadImage() {
-        FileUploadUtilities upload = new FileUploadUtilities();
-        upload.sendKeys(fileUpload, Constant.FILEINPUT); // ✅ correct method
-        return this;
-    }
+	public ManageCategoryPage selectDiscountGroup() {
+		discountOption.click();
+		return this;
+	}
 
-    public ManageCategoryPage clickSave() {
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].scrollIntoView(true);", saveButton);
+	public ManageCategoryPage uploadImage() {
+		FileUploadUtilities upload = new FileUploadUtilities();
+		upload.sendKeys(fileUpload, Constant.FILEINPUT); // ✅ correct method
+		return this;
+	}
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.elementToBeClickable(saveButton));
+	public ManageCategoryPage clickSave() {
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("arguments[0].scrollIntoView(true);", saveButton);
 
-        saveButton.click();
-        return this;
-    }
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait.until(ExpectedConditions.elementToBeClickable(saveButton));
 
-    public boolean isAlertDisplayed() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        try {
-            wait.until(ExpectedConditions.visibilityOf(successAlert));
-            return successAlert.isDisplayed();
-        } catch (Exception e) {
-            return false;
-        }
-    }
+		saveButton.click();
+		return this;
+	}
+
+	public boolean isAlertDisplayed() {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		try {
+			wait.until(ExpectedConditions.visibilityOf(successAlert));
+			return successAlert.isDisplayed();
+		} catch (Exception e) {
+			return false;
+		}
+	}
 }
